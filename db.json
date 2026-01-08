@@ -1,0 +1,75 @@
+{
+  "users": [{
+      "id": "1",
+      "name": "rami",
+      "email": "rami@gmail.com",
+      "pw": "password1",
+      "role": "client"
+    },
+    {
+      "id": "2",
+      "name": "kamali",
+      "email": "kamali@gmail.com",
+      "pw": "password1",
+      "role": "admin"
+    },
+    {
+      "id": "3",
+      "name": "fatihi",
+      "email": "fatihi@gmail.com",
+      "pw": "password1",
+      "role": "staff"
+    }
+  ],
+  "types_article": [
+    { "id": "1", "nom": "Chemise" },
+    { "id": "2", "nom": "Tapis" },
+    { "id": "3", "nom": "Pantalon" }
+  ],
+  "services": [
+    { "id": "1", "nom": "Lavage simple" },
+    { "id": "2", "nom": "Repassage" },
+    { "id": "3", "nom": "Teinture" },
+    { "id": "4", "nom": "Full Service" }
+  ],
+  "l_prix": [
+    { "id": "1", "article_id": "1", "servise_id": "1", "prix": "20" },
+    { "id": "2", "article_id": "1", "servise_id": "3", "prix": "100" },
+    { "id": "3", "article_id": "2", "servise_id": "1", "prix": "150" },
+    { "id": "4", "article_id": "3", "servise_id": "1", "prix": "25" },
+    { "id": "5", "article_id": "3", "servise_id": "3", "prix": "80" }
+  ],
+  "commands": [
+    {
+      "id": "101",
+      "user_id": "1",
+      "date_depot": "08/01/2026",
+      "total_prix": "120",
+      "status_actuel": "En cours"
+    }
+  ],
+  "l_commands": [
+    {
+      "id": "1",
+      "commande_id": "101",
+      "article_id": "1",
+      "servise_id": "3",
+      "couleur": "Noir",
+      "quantite": 1,
+      "prix_unitaire": "100"
+    },
+    {
+      "id": "2",
+      "commande_id": "101",
+      "article_id": "3",
+      "servise_id": "1",
+      "couleur": "",
+      "quantite": 1,
+      "prix_unitaire": "20"
+    }
+  ],
+  "status_history": [
+    { "id": "1", "commande_id": "101", "status": "Reçu", "date": "08/01/2026 10:00" },
+    { "id": "2", "commande_id": "101", "status": "En cours", "date": "08/01/2026 14:00" }
+  ]
+}
