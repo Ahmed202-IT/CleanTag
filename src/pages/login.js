@@ -2,39 +2,58 @@ import axios from "axios"
 import { useEffect, useState } from "react"
 import { fetchUser } from "../features/authSlice"
 import { useDispatch } from "react-redux"
-export default function Login(){
-const [email,setEmail]=useState("")
-const [pw,setPw]=useState("")
-const [user,setUser]=useState(null)
-const [erreur,setErreur]=useState("")
-const dispatch=useDispatch()
 
+export default function Login() {
+    const [email, setEmail] = useState("")
+    const [pw, setPw] = useState("")
+    const dispatch = useDispatch()
 
-    function handleSubmit(ev){
+    function handleSubmit(ev) {
         ev.preventDefault()
-        dispatch(fetchUser(email,pw))
+        dispatch(fetchUser(email, pw))
     }
 
-    return(<div>
-      <form onSubmit={(ev)=>handleSubmit(ev)}>
-  <div class="mb-3">
-    <label for="exampleInputEmail1" class="form-label">Email address</label>
-    <input type="email" className="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"
-    onChange={(ev)=>setEmail(ev.target.value)}
-    />
-    <div id="emailHelp" className="form-text">We'll never share your email with anyone else.</div>
-  </div>
-  <div className="mb-3">
-    <label for="exampleInputPassword1" class="form-label">Password</label>
-    <input type="password" class="form-control" id="exampleInputPassword1"
-    onChange={(ev)=>setPw(ev.target.value)}
-    />
-  </div>
-  <div className="mb-3 form-check">
-    <input type="checkbox" class="form-check-input" id="exampleCheck1"/>
-    <label className="form-check-label" for="exampleCheck1">Check me out</label>
-  </div>
-  <button type="submit" class="btn btn-primary">Submit</button>
-</form>
-    </div>)
+    return (
+        <div className="container d-flex justify-content-center align-items-center min-vh-100">
+            <div className="card p-4 shadow-sm" style={{ width: "100%", maxWidth: "400px", borderRadius: "15px" }}>
+                <div className="card-body">
+                    <h3 className="card-title text-center mb-4 fw-bold text-primary">Connexion</h3>
+                    
+                    <form onSubmit={(ev) => handleSubmit(ev)}>
+                        <div className="mb-3">
+                            <label htmlFor="exampleInputEmail1" className="form-label fw-semibold">Email address</label>
+                            <input 
+                                type="email" 
+                                className="form-control" 
+                                id="exampleInputEmail1" 
+                                placeholder="name@example.com"
+                                onChange={(ev) => setEmail(ev.target.value)} 
+                            />
+                            <div id="emailHelp" className="form-text">We'll never share your email with anyone else.</div>
+                        </div>
+
+                        <div className="mb-3">
+                            <label htmlFor="exampleInputPassword1" className="form-label fw-semibold">Password</label>
+                            <input 
+                                type="password" 
+                                className="form-control" 
+                                id="exampleInputPassword1" 
+                                placeholder="••••••••"
+                                onChange={(ev) => setPw(ev.target.value)} 
+                            />
+                        </div>
+
+                        <div className="mb-3 form-check">
+                            <input type="checkbox" className="form-check-input" id="exampleCheck1" />
+                            <label className="form-check-label small" htmlFor="exampleCheck1">Check me out</label>
+                        </div>
+
+                        <button type="submit" className="btn btn-primary w-100 fw-bold py-2" style={{ borderRadius: "8px" }}>
+                            Submit
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    )
 }
