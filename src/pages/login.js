@@ -1,36 +1,40 @@
-import {  useState } from "react"
 import axios from "axios"
-import { useDispatch,useSelector} from "react-redux"
-import { login } from "../features/auth/authSlice"
-
-export default function Login() {
+import { useEffect, useState } from "react"
+import { fetchUser } from "../features/authSlice"
+import { useDispatch } from "react-redux"
+export default function Login(){
 const [email,setEmail]=useState("")
-const [password,setPassword]=useState("")
+const [pw,setPw]=useState("")
+const [user,setUser]=useState(null)
+const [erreur,setErreur]=useState("")
 const dispatch=useDispatch()
-const user=useSelector(state=>state.auth.user)
 
 
-
-    function handeSubmit(e){
-        e.preventDefault()
-    //   axios.get(`http://localhost:3500/users?email=${email}&password=${password}`).
-      then(res=>{
-
-        if(res.data.length>0){
-           
-            dispatch(login(res.data[0]))
-          
-           
-        }
-
-      })  
+    function handleSubmit(ev){
+        ev.preventDefault()
+        dispatch(fetchUser(email,pw))
     }
 
-    return (<form onSubmit={(e)=>handeSubmit(e)}>
-        <div><label htmlFor="email">email:</label> <input type="text" name="email" onChange={(e)=>setEmail(e.target.value)}/></div>
-        <div><label htmlFor="password">mot de passe:</label> <input type="password"  name="password" onChange={(e)=>setPassword(e.target.value)}/></div>
-       {!user  && <button type="submit" >connexion</button>  }  
-        {user && <p>bien venu {user.nom}-{user.prenom}</p>} 
-         
-    </form>)
+    return(<div>
+      <form onSubmit={(ev)=>handleSubmit(ev)}>
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Email address</label>
+    <input type="email" className="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"
+    onChange={(ev)=>setEmail(ev.target.value)}
+    />
+    <div id="emailHelp" className="form-text">We'll never share your email with anyone else.</div>
+  </div>
+  <div className="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Password</label>
+    <input type="password" class="form-control" id="exampleInputPassword1"
+    onChange={(ev)=>setPw(ev.target.value)}
+    />
+  </div>
+  <div className="mb-3 form-check">
+    <input type="checkbox" class="form-check-input" id="exampleCheck1"/>
+    <label className="form-check-label" for="exampleCheck1">Check me out</label>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+    </div>)
 }
