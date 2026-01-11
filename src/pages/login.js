@@ -1,9 +1,11 @@
 import axios from "axios"
-import { useEffect, useState } from "react"
+import { use, useEffect, useState } from "react"
 import { fetchUser } from "../features/authSlice"
 import { useDispatch } from "react-redux"
+import { Link, useNavigate } from "react-router-dom"
 
 export default function Login() {
+    const navigate=useNavigate()
     const [email, setEmail] = useState("")
     const [pw, setPw] = useState("")
     const dispatch = useDispatch()
@@ -11,6 +13,14 @@ export default function Login() {
     function handleSubmit(ev) {
         ev.preventDefault()
         dispatch(fetchUser(email, pw))
+        setEmail("")
+         setPw("")
+         
+         setTimeout(() => {
+                    navigate("/"); 
+                }, 1300);
+                
+          
     }
 
     return (
@@ -27,6 +37,7 @@ export default function Login() {
                                 className="form-control" 
                                 id="exampleInputEmail1" 
                                 placeholder="name@example.com"
+                                value={email}
                                 onChange={(ev) => setEmail(ev.target.value)} 
                             />
                             <div id="emailHelp" className="form-text">We'll never share your email with anyone else.</div>
@@ -39,6 +50,7 @@ export default function Login() {
                                 className="form-control" 
                                 id="exampleInputPassword1" 
                                 placeholder="••••••••"
+                                value={pw}
                                 onChange={(ev) => setPw(ev.target.value)} 
                             />
                         </div>
@@ -51,6 +63,7 @@ export default function Login() {
                         <button type="submit" className="btn btn-primary w-100 fw-bold py-2" style={{ borderRadius: "8px" }}>
                             Submit
                         </button>
+                        <h6><Link to="/singup">Don’t have an account yet? <b>Sign up</b></Link></h6>
                     </form>
                 </div>
             </div>

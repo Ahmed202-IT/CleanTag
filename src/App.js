@@ -15,10 +15,13 @@ import OrderManagement from "./pages/OrderManagement"
 import OrderDetail from "./pages/OrderDetail"
 import ProtectedRoute from "./componentss/ProtectedRoute"
 import { LOGIN } from "./features/authSlice"
+import { useEffect, useState } from "react"
+import axios from "axios"
 export default function App(){
-
+    
+    
     return(
-        <>
+        <> 
         <BrowserRouter>
         <NavBare/>
         <Routes>

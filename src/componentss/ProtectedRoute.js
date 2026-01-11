@@ -1,10 +1,13 @@
-import { Navigate } from "react-router-dom";
-export default function ProtectedRoute(props){
-     console.log(props.user)
-   if (props.user){
-    return( props.children)
-   }
-   else{
-    return (<Navigate to="/"/>)
-   }
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+
+
+export default function ProtectedRole(props){
+  const navigate=useNavigate()
+const user=useSelector(state=>state.user)
+if(!user || user.role!==props.role){
+    return navigate("/")}
+else{
+return props.children}
+
 }
