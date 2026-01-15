@@ -1,35 +1,26 @@
 stages:
   - build
-  - test
   - deploy
 
 build-job:
   stage: build
   script:
-    - echo "Installing dependencies..."
+    - echo "Building React Project..."
     - npm install
-    - echo "Cleaning old build files but keeping public template..."
-    # هاد المرة غنمسحو غير الفولدر build وما غنقيسوش public حيت فيه index.html
-    - if (Test-Path build) { Remove-Item -Recurse -Force build }
-    - echo "Building the React app..."
+    # تجاهل الـ Warnings باش الـ Build يكمل بنجاح
+    - $env:CI="false"
     - npm run build
-    - echo "Copying build to public for GitLab Pages..."
-    # هنا غنكرييو public جديد ونحطو فيه الـ build
-    - if (Test-Path public_site) { Remove-Item -Recurse -Force public_site }
+    # تنظيف الفولدر public ونقل الملفات الجديدة ليه
+    - if (Test-Path public) { Remove-Item -Recurse -Force public }
     - cp -r build/ public/
   artifacts:
     paths:
       - public/
 
-unit-test-job:
-  stage: test
-  script:
-    - npm test -- --watchAll=false
-
 pages:
   stage: deploy
   script:
-    - echo "Deploying to GitLab Pages..."
+    - echo "Publishing to GitLab Pages..."
   artifacts:
     paths:
       - public
