@@ -6,15 +6,16 @@ stages:
 build-job:
   stage: build
   script:
-    - echo "Cleaning old files..."
-    # كيمسح الملفات القديمة باش يضمن الكود الجديد هو اللي يتصاوب
-    - if (Test-Path public) { Remove-Item -Recurse -Force public }
-    - if (Test-Path build) { Remove-Item -Recurse -Force build }
     - echo "Installing dependencies..."
     - npm install
+    - echo "Cleaning old build files but keeping public template..."
+    # هاد المرة غنمسحو غير الفولدر build وما غنقيسوش public حيت فيه index.html
+    - if (Test-Path build) { Remove-Item -Recurse -Force build }
     - echo "Building the React app..."
     - npm run build
-    - echo "Moving build to public folder..."
+    - echo "Copying build to public for GitLab Pages..."
+    # هنا غنكرييو public جديد ونحطو فيه الـ build
+    - if (Test-Path public_site) { Remove-Item -Recurse -Force public_site }
     - cp -r build/ public/
   artifacts:
     paths:
@@ -23,7 +24,6 @@ build-job:
 unit-test-job:
   stage: test
   script:
-    - echo "Running tests..."
     - npm test -- --watchAll=false
 
 pages:
