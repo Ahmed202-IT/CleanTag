@@ -1,4 +1,4 @@
-import { BrowserRouter,Route,Routes} from "react-router-dom"
+import { HashRouter,Route,Routes} from "react-router-dom"
 import Login from "./pages/login"
 import NavBare from "./componentss/NavBare"
 import Dashbord from "./pages/dashboard"
@@ -23,7 +23,7 @@ export default function App(){
     
     return(
         <> 
-        <BrowserRouter>
+        <HashRouter>
         <NavBare/>
         <Routes>
         <Route path="/about"  element={<About/>}/>
@@ -43,7 +43,7 @@ export default function App(){
 
       </Routes>
         <Footer/>
-        </BrowserRouter>
+        </HashRouter>
         </>
     )
 
