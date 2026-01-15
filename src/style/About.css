@@ -1,0 +1,109 @@
+/* --- About Page Specifics --- */
+.about-hero {
+    min-height: 80vh;
+    /* استعملت نفس تدرج الألوان Navy لتوحيد الهوية البصرية */
+    background: linear-gradient(rgba(26, 26, 94, 0.75), rgba(26, 26, 94, 0.75)), 
+                url('https://images.pexels.com/photos/325876/pexels-photo-325876.jpeg?auto=compress&w=1200');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 60px 0;
+}
+
+.text-navy { color: #1A1A5E; }
+.text-green { color: #DFFF8E; }
+.bg-navy { background-color: #1A1A5E; }
+.bg-soft-blue { background-color: #f4f8ff; }
+
+/* أزرار مخصصة لصفحة About */
+.btn-green {
+    background-color: #DFFF8E;
+    color: #1A1A5E;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.btn-green:hover {
+    background-color: #c9e67d;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(223, 255, 142, 0.4);
+}
+
+.btn-navy {
+    background-color: #1A1A5E;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* التنسيق الخاص بصور العمليات (Action Cards) */
+.action-card {
+    height: 400px;
+    position: relative;
+    border-radius: 25px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.action-card img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.action-card:hover img {
+    transform: scale(1.1);
+}
+
+.action-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(26, 26, 94, 0.95));
+    color: white;
+    text-align: left;
+    padding: 30px 20px;
+}
+
+.divider-green {
+    width: 80px;
+    height: 4px;
+    background: #DFFF8E;
+    margin-top: 10px;
+}
+
+/* --- Responsiveness (المهم جداً للهاتف) --- */
+@media (max-width: 768px) {
+    .about-hero {
+        min-height: 60vh;
+        text-align: center;
+    }
+
+    .about-hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .action-card {
+        height: 300px; /* تصغير حجم البطاقة في الموبايل */
+    }
+
+    .display-5 {
+        font-size: 1.8rem;
+    }
+
+    /* موازنة الصور التي تكون بجانب النص */
+    .img-fluid {
+        margin-top: 20px;
+        border-radius: 20px;
+    }
+}

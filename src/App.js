@@ -14,6 +14,7 @@ import Profil from "./pages/Profile"
 import OrderManagement from "./pages/OrderManagement"
 import OrderDetail from "./pages/OrderDetail"
 import ProtectedRoute from "./componentss/ProtectedRoute"
+import Footer from "./componentss/Footer"
 import { LOGIN } from "./features/authSlice"
 import { useEffect, useState } from "react"
 import axios from "axios"
@@ -36,12 +37,12 @@ export default function App(){
         <Route path="/orderMng"  element={<ProtectedRoute role={"staff"}><OrderManagement/></ProtectedRoute>}/>
         <Route path="/orderDtai"  element={<ProtectedRoute role={"staff"}><OrderDetail/></ProtectedRoute> }/>
          <Route path="/neworder"  element={<ProtectedRoute role={"client"}><NewOrder/></ProtectedRoute> }/>
-         <Route path="/profil"  element={<ProtectedRoute role={"client"}><Profil/></ProtectedRoute> }/>
+        <Route path="/profil"  element={<ProtectedRoute role={"client"}><Profil/></ProtectedRoute> }/>
          <Route path="/clientDachboard"  element={<ProtectedRoute role={"client"}><ClientDachboard/></ProtectedRoute> }/>
 
 
       </Routes>
-        
+        <Footer/>
         </BrowserRouter>
         </>
     )

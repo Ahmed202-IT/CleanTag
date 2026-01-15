@@ -1,0 +1,106 @@
+/* NavBare.css */
+.custom-nav {
+    background-color: #ffffff;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+}
+
+/* الحاوية الأساسية */
+.nav-container-flex {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap; /* باش فاش يضيق الحال يهبطو العناصر لتحت بشكل منظم */
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    width: 100%;
+}
+
+.nav-link-custom {
+    text-decoration: none;
+    color: #1A1A5E; /* اللون اللي استعملنا في About */
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    white-space: nowrap; /* كيمنع الكلمة تنقسم على جوج */
+}
+
+.nav-link-custom:hover {
+    color: #4B39EF;
+}
+
+/* تنسيق زر Sign up */
+.btn-signup-style {
+    background-color: #4B39EF;
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(75, 57, 239, 0.2);
+}
+
+/* تنسيق زر Logout */
+.btn-logout-style {
+    border: 2px solid #ff4d4d;
+    color: #ff4d4d;
+    background: transparent;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-logout-style:hover {
+    background: #ff4d4d;
+    color: white;
+}
+
+/* --- Responsive Media Queries --- */
+
+/* للهواتف (أقل من 768px) */
+@media (max-width: 767px) {
+    .nav-container-flex {
+        flex-direction: column; /* العناصر كتولي عمودية */
+        gap: 15px;
+        padding: 10px 0;
+    }
+
+    .d-flex.align-items-center.gap-4 {
+        flex-wrap: wrap; /* الروابط كترتب راسها حسب العرض */
+        justify-content: center;
+        gap: 10px !important;
+    }
+
+    .nav-link-custom {
+        font-size: 0.85rem; /* تصغير الخط شوية في التيليفون */
+    }
+
+    img {
+        width: 130px !important; /* تصغير اللوغو في التيليفون */
+    }
+
+    .btn-signup-style {
+        padding: 6px 15px;
+    }
+}
+
+/* للأجهزة اللوحية (Tablets) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .nav-link-custom {
+        font-size: 0.9rem;
+    }
+    .gap-4 {
+        gap: 15px !important;
+    }
+}

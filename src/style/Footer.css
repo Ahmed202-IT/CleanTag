@@ -1,0 +1,31 @@
+/* الألوان ديال التصويرة بالظبط */
+.footer-green-section {
+    background-color: #DFFF8E; /* هاد اللون الخضر الفاتح */
+    color: #000;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+
+.footer-blue-section {
+    background-color: #1A1A5E; /* هاد اللون الأزرق الغامق */
+    color: #fff;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.footer-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.footer-link:hover {
+    color: #DFFF8E;
+}
+
+.footer-header {
+    color: #DFFF8E; /* العناوين بالخضر فوق الأزرق */
+    font-weight: bold;
+    margin-bottom: 15px;
+}

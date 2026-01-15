@@ -1,0 +1,101 @@
+/* --- Help Page Styles --- */
+.help-hero {
+    min-height: 60vh;
+    /* استعمال تدرج Navy المتناسق مع بقية الموقع */
+    background: linear-gradient(rgba(26, 26, 94, 0.85), rgba(26, 26, 94, 0.85)), 
+                url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1200');
+    background-size: cover;
+    background-position: center;
+    padding: 100px 0 60px;
+    display: flex;
+    align-items: center;
+}
+
+/* بطاقات التواصل */
+.contact-card {
+    transition: all 0.3s ease;
+    border: none;
+    padding: 30px !important;
+    border-radius: 25px !important;
+    height: 100%;
+}
+
+.contact-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+.contact-card i {
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* الألوان الأساسية */
+.bg-navy { background-color: #1A1A5E; }
+.text-navy { color: #1A1A5E; }
+.btn-green { 
+    background-color: #DFFF8E; 
+    color: #1A1A5E; 
+    border: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-green:hover {
+    background-color: #c9e67d;
+    transform: scale(1.05);
+}
+
+/* تنسيق الأسئلة الشائعة (Accordion) */
+.accordion-item {
+    border: none !important;
+    margin-bottom: 15px;
+    border-radius: 15px !important;
+    overflow: hidden;
+}
+
+.accordion-button {
+    padding: 20px;
+    font-weight: 600;
+    color: #1A1A5E !important;
+    background-color: #ffffff !important;
+    border: 1px solid #eee !important;
+    border-radius: 15px !important;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #f4f8ff !important;
+    box-shadow: none;
+    border-bottom: 1px solid #dee2e6 !important;
+    border-radius: 15px 15px 0 0 !important;
+}
+
+.accordion-body {
+    background-color: #f4f8ff;
+    border: 1px solid #eee;
+    border-top: none;
+    border-radius: 0 0 15px 15px;
+}
+
+/* --- Responsiveness (للموبايل والتابليت) --- */
+@media (max-width: 768px) {
+    .help-hero {
+        min-height: 50vh;
+        padding-top: 120px; /* مسافة إضافية بسبب النافبار في الموبايل */
+        text-align: center;
+    }
+
+    .help-hero h1 {
+        font-size: 2rem;
+    }
+
+    .contact-card {
+        margin-bottom: 10px;
+        padding: 20px !important;
+    }
+
+    .accordion-button {
+        font-size: 0.9rem;
+        padding: 15px;
+    }
+}
