@@ -11,17 +11,17 @@ export default function OrderDetail() {
     if (!orderId) return;
     setLoading(true);
     try {
-        // 1. جلب المعلومات الأساسية (استعمال Number(orderId) لضمان مطابقة الـ ID الرقمي)
+        
         const resOrder = await axios.get(`http://localhost:3500/commands/${Number(orderId)}`);
         
-        // 2. جلب الجداول الأخرى
+        
         const [resDetails, resArticles, resServices] = await Promise.all([
             axios.get(`http://localhost:3500/l_commands?commande_id=${Number(orderId)}`),
             axios.get('http://localhost:3500/articles'),
             axios.get('http://localhost:3500/services')
         ]);
 
-        // 3. الربط مع تحويل كل ID لـ String عند المقارنة لتفادي أي خطأ
+     
         const fullItems = resDetails.data.map(item => {
             const article = resArticles.data.find(a => a.id.toString() === item.article_id.toString());
             const service = resServices.data.find(s => s.id.toString() === item.service_id.toString());
@@ -37,7 +37,7 @@ export default function OrderDetail() {
         setItems(fullItems);
     } catch (err) {
         console.error(err);
-        alert("Commande introuvable ! تأكد أن الرقم صحيح والسيرفر يعمل");
+        alert("Commande introuvable ");
         setOrderInfo(null);
     } finally {
         setLoading(false);

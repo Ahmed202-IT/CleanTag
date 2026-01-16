@@ -7,7 +7,7 @@ const Footer = () => {
     <div className="container my-5 px-0">
       <div className="row g-0 shadow-lg rounded-4 overflow-hidden">
         
-        {/* الجهة اليسرى (الخضراء) */}
+       
         <div className="col-md-4 footer-green-section p-5 d-flex flex-column justify-content-center align-items-center text-center">
           <h2 className="fw-bold mb-3">CleanTag</h2>
           <h4 className="fw-normal mb-1">Lessive. Simplifiée.</h4>
@@ -20,10 +20,10 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* الجهة اليمنى (الزرقاء) */}
+       
         <div className="col-md-8 footer-blue-section p-5">
           <div className="row">
-            {/* القائمة 1: Services */}
+          
             <div className="col-6 col-md-4">
               <h6 className="footer-header">Services</h6>
               <ul className="list-unstyled">
@@ -36,7 +36,7 @@ const Footer = () => {
               </ul>
             </div>
 
-            {/* القائمة 2: Company */}
+           
             <div className="col-6 col-md-4">
               <h6 className="footer-header">Company</h6>
               <ul className="list-unstyled">
@@ -49,9 +49,9 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* الجزء السفلي (Icons & Legal) */}
+         
           <div className="mt-5 pt-4 border-top border-secondary d-flex flex-wrap justify-content-between align-items-center">
-            {/* Social Media & Payment Icons */}
+          
             <div className="d-flex gap-3 mb-3 mb-md-0">
               <i className="bi bi-instagram fs-4"></i>
               <i className="bi bi-whatsapp fs-4"></i>
@@ -61,7 +61,7 @@ const Footer = () => {
               </div>
             </div>
 
-            {/* Legal Links & Copyright */}
+           
             <div className="d-flex flex-column align-items-md-end">
               <div className="small mb-2">
                 <a href="#" className="footer-link me-3">Privacy Policy</a>

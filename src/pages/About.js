@@ -5,7 +5,7 @@ import '../style/About.css';
 export default function About() {
     return (
         <div className="about-page">
-            {/* 1. Hero Section - واجهة الصفحة */}
+           
             <section className="about-hero text-center text-white d-flex align-items-center">
                 <div className="container">
                     <h1 className="display-2 fw-bold mb-4">L'Art du Nettoyage <br/> <span className="text-green">Réinventé</span></h1>
@@ -17,7 +17,7 @@ export default function About() {
                 </div>
             </section>
 
-            {/* 2. Section: Notre Installation (The Facility) */}
+            
             <section className="py-5 bg-white">
                 <div className="container py-5">
                     <div className="row align-items-center">
@@ -51,7 +51,7 @@ export default function About() {
                 </div>
             </section>
 
-            {/* 3. Section: Processus en Action (The Action) */}
+           
             <section className="py-5 bg-light">
                 <div className="container py-5">
                     <div className="text-center mb-5">
@@ -81,7 +81,7 @@ export default function About() {
                 </div>
             </section>
 
-            {/* 4. Section: Valeurs (Eco-Friendly) */}
+           
             <section className="py-5 bg-navy text-white">
                 <div className="container py-5 text-center">
                     <h2 className="fw-bold mb-5">Pourquoi choisir Clean & Care ?</h2>
@@ -105,7 +105,7 @@ export default function About() {
                 </div>
             </section>
 
-            {/* 5. Section Call to Action (CTA) */}
+           
             <section className="py-5 text-center bg-soft-blue">
                 <div className="container py-5">
                     <h2 className="display-5 fw-bold text-navy mb-4">Prêt à simplifier votre vie ?</h2>

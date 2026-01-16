@@ -5,7 +5,7 @@ import '../style/Help.css';
 export default function Help() {
     return (
         <div className="help-page">
-            {/* Header Section */}
+            
             <section className="help-hero text-center text-white d-flex align-items-center">
                 <div className="container">
                     <h1 className="display-4 fw-bold mb-3">Support Clean & Tag</h1>
@@ -47,7 +47,7 @@ export default function Help() {
                     <h2 className="text-center fw-bold text-navy mb-5">Questions Fréquemment Posées (FAQ)</h2>
                     <div className="mx-auto shadow-sm rounded-5 overflow-hidden" style={{maxWidth: '800px', backgroundColor: '#fff'}}>
   
-  {/* السؤال 1 */}
+ 
   <details className="border-bottom p-3 cursor-pointer" open>
     <summary className="fw-bold list-unstyled d-flex justify-content-between align-items-center" style={{cursor: 'pointer'}}>
       Comment passer ma première commande ?
@@ -58,7 +58,7 @@ export default function Help() {
     </div>
   </details>
 
-  {/* السؤال 2 */}
+  
   <details className="border-bottom p-3">
     <summary className="fw-bold list-unstyled d-flex justify-content-between align-items-center" style={{cursor: 'pointer'}}>
       Quels sont les délais de livraison ?
@@ -69,7 +69,7 @@ export default function Help() {
     </div>
   </details>
 
-  {/* السؤال 3 */}
+  
   <details className="border-bottom p-3">
     <summary className="fw-bold list-unstyled d-flex justify-content-between align-items-center" style={{cursor: 'pointer'}}>
       Où livrez-vous ?
@@ -80,7 +80,7 @@ export default function Help() {
     </div>
   </details>
 
-  {/* السؤال 4 */}
+  
   <details className="p-3">
     <summary className="fw-bold list-unstyled d-flex justify-content-between align-items-center" style={{cursor: 'pointer'}}>
       Comment contacter le support ?
@@ -95,7 +95,7 @@ export default function Help() {
                 </div>
             </section>
 
-            {/* Footer CTA */}
+           
             <section className="py-5 bg-navy text-white text-center">
                 <div className="container">
                     <h3 className="fw-bold mb-4">Prêt à commencer ?</h3>

@@ -5,7 +5,7 @@ import '../style/Home.css';
 export default function Home() {
     return (
         <div className="home-page">
-            {/* 1. Hero Section - الواجهة الأساسية */}
+            
             <section className="hero-section text-center text-white">
                 <div className="container">
                     <div className="trust-badge mb-4">
@@ -24,7 +24,7 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* 2. Stats Section - أرقام كبنيو الثقة */}
+            
             <section className="py-5 bg-white shadow-sm">
                 <div className="container">
                     <div className="row text-center">
@@ -48,7 +48,7 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* 3. Section: Nos Services - الخدمات الأربعة بالصور */}
+            
             <section className="py-5 bg-light">
                 <div className="container py-5">
                     <div className="text-center mb-5">
@@ -57,7 +57,7 @@ export default function Home() {
                     </div>
 
                     <div className="row g-4">
-                        {/* 1. Lavage Simple */}
+                        
                         <div className="col-md-6 col-lg-3">
                             <div className="card h-100 service-card-home border-0 shadow-sm">
                                 <div className="service-img-wrapper">
@@ -74,7 +74,7 @@ export default function Home() {
                             </div>
                         </div>
 
-                        {/* 2. Repassage */}
+                       
                         <div className="col-md-6 col-lg-3">
                             <div className="card h-100 service-card-home border-0 shadow-sm">
                                 <div className="service-img-wrapper">
@@ -91,7 +91,7 @@ export default function Home() {
                             </div>
                         </div>
 
-                        {/* 3. Teinture */}
+                        
                         <div className="col-md-6 col-lg-3">
                             <div className="card h-100 service-card-home border-0 shadow-sm">
                                 <div className="service-img-wrapper">
@@ -108,7 +108,7 @@ export default function Home() {
                             </div>
                         </div>
 
-                        {/* 4. Full Service */}
+                        
                         <div className="col-md-6 col-lg-3">
                             <div className="card h-100 service-card-home border-0 shadow-sm highlight-service">
                                 <div className="service-img-wrapper">
@@ -128,7 +128,7 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* 4. Steps Section - كيفاش الخدمة كتم */}
+            
             <section id="how-it-works" className="py-5 bg-soft-blue">
                 <div className="container py-5">
                     <div className="row align-items-center">
@@ -159,7 +159,7 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* 5. Testimonial - الشهادة */}
+          
             <section className="py-5 bg-white">
                 <div className="container text-center">
                     <div className="card border-0 bg-soft-blue p-5 rounded-5 mx-auto" style={{maxWidth: '800px'}}>

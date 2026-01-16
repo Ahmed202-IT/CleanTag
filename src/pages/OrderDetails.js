@@ -13,26 +13,26 @@ export default function OrderDetails() {
     useEffect(() => {
     const fetchFullOrder = async () => {
         try {
-            // 1. جلب كاع البيانات اللازمة
+            
             const [resCommands, resArticles, resServices, resLCommands] = await Promise.all([
                 axios.get(`http://localhost:3500/commands`),
                 axios.get(`http://localhost:3500/articles`),
                 axios.get(`http://localhost:3500/services`),
-                axios.get(`http://localhost:3500/l_commands`) // جلب كاع الأسطر
+                axios.get(`http://localhost:3500/l_commands`) 
             ]);
 
-            // 2. قلب على الطلب
+            
             const foundOrder = resCommands.data.find(c => c.id.toString() === orderId.toString());
 
             if (foundOrder) {
                 setOrder(foundOrder);
 
-                // 3. فلترة الأسطر يدوياً (Comparing as Strings to be safe)
+                
                 const relatedLines = resLCommands.data.filter(line => 
                     line.commande_id.toString() === foundOrder.id.toString()
                 );
 
-                // 4. دمج الأسماء
+               
                 const enrichedDetails = relatedLines.map(line => {
                     const articleObj = resArticles.data.find(a => a.id === line.article_id);
                     const serviceObj = resServices.data.find(s => s.id === line.service_id);
@@ -74,7 +74,7 @@ export default function OrderDetails() {
                         <h2 className="fw-bold">Commande #{order.id.toString().slice(-6)}</h2>
                         <p className="text-muted mb-0">Date de dépôt: {order.date_depot}</p>
                     </div>
-                    {/* تنسيق الـ Status */}
+                   
                     <div className={`status-banner ${order.status}`}>
                         {order.status === 'en_cours' ? '⏳ En cours' : '✅ Prêt'}
                     </div>

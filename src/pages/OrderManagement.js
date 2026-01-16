@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import axios from 'axios';
-// استيراد الأكشن اللي قاديتي
+
 import { updateStatus as updateStatusAction } from '../features/productSlice'; 
 
 export default function OrderManagement() {
     const dispatch = useDispatch();
     
-    // جلب الـ status من Redux (إيلا كنتي محتاجة تستعمليه فبلاصة خرى)
+    
     const currentReduxStatus = useSelector(state => state.DachReducer.status);
     
     const [orders, setOrders] = useState([]);
@@ -42,17 +42,15 @@ export default function OrderManagement() {
 
  const handleStatusChange = async (id, newStatus) => {
   try {
-    // 1. تحويل الـ id لـ Number حيت فـ db.json عندك أرقام
-    // استعملنا BigInt حيت الأرقام عندك كبار بزاف، ولكن json-server كيقبل Number عادي
+    
     const numericId = Number(id);
 
-    // 2. كنجربو نخدمو بـ PATCH حيت أخف وأحسن
-    // جربي تصيفطي numericId (بلا "")
+    
     await axios.patch(`http://localhost:3500/commands/${numericId}`, {
       status: newStatus
     });
 
-    // 3. إيلا نجحات، كنهنيو الـ Redux والـ State
+   
     dispatch(updateStatusAction(newStatus)); 
     setOrders(prev => prev.map(o => o.id.toString() === id.toString() ? { ...o, status: newStatus } : o));
 
@@ -61,7 +59,7 @@ export default function OrderManagement() {
   } catch (err) {
     console.warn("Retrying with String ID...");
     try {
-      // محاولة أخيرة بـ String إيلا كان السيرفر معكس
+      
       await axios.patch(`http://localhost:3500/commands/${id.toString()}`, {
         status: newStatus
       });
@@ -69,7 +67,7 @@ export default function OrderManagement() {
       window.location.reload();
     } catch (finalErr) {
       console.error(finalErr);
-      alert("Erreur: ID " + id + " introuvable. تأكدي أن السيرفر خدام.");
+      alert("Erreur: ID " + id + " introuvable.");
     }
   }
 };

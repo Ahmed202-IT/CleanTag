@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import axios from 'axios';
-import { updateProfile } from '../features/authSlice'; // تأكدي من المسار الصحيح للملف
+import { updateProfile } from '../features/authSlice'; 
 
 
 export default function Profile() {
     const user = useSelector(state => state.userReducer.user);
     const dispatch = useDispatch();
     
-    // حالة التعديل (واش كنشوفو ولا كنعدلو)
+    
     const [isEditing, setIsEditing] = useState(false);
     
-    // بيانات الفورم (كتاخد الداتا اللي ديجا كاينة ف ريدوكس)
+    
     const [formData, setFormData] = useState({
         name: user?.name || '',
         pw: user?.pw || ''
@@ -21,17 +21,17 @@ export default function Profile() {
 
     const handleSave = async () => {
         try {
-            // 1. نوجدو الكائن الجديد
+            
             const updatedUser = { 
                 ...user, 
                 name: formData.name, 
                 pw: formData.pw 
             };
 
-            // 2. نصيفطو التعديل لـ json-server
+            
             await axios.put(`http://localhost:3500/users/${user.id}`, updatedUser);
 
-            // 3. نحدثو Redux باش السيت كامل يعرف باللي السمية تبدلات
+            
             dispatch(updateProfile(updatedUser));
 
             alert("Modifications enregistrées ! ✅");
@@ -56,7 +56,7 @@ export default function Profile() {
                         </div>
 
                         <div className="card-body p-4">
-                            {/* حقل الاسم */}
+                            
                             <div className="mb-3">
                                 <label className="form-label text-muted small fw-bold">NOM COMPLET</label>
                                 {isEditing ? (
@@ -71,13 +71,13 @@ export default function Profile() {
                                 )}
                             </div>
 
-                            {/* حقل الإيميل (ممنوع التعديل عليه غالبا) */}
+                            
                             <div className="mb-3">
                                 <label className="form-label text-muted small fw-bold">EMAIL</label>
                                 <p className="h5 border-bottom pb-2 text-muted">{user.email}</p>
                             </div>
 
-                            {/* حقل كلمة السر */}
+                            
                             <div className="mb-4">
                                 <label className="form-label text-muted small fw-bold">MOT DE PASSE</label>
                                 {isEditing ? (

@@ -3,18 +3,18 @@ import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 
-// Import CSS
+
 import '../style/ClientDashboard.css';
 
 export default function ClientDachboard() {
-    // 1. استخراج بيانات المستخدم من Redux
+    
     const user = useSelector(state => state.userReducer.user);
 
-    // 2. حالات الصفحة (States)
+    
     const [myOrders, setMyOrders] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    // 3. جلب الطلبات من السيرفر عند تحميل الصفحة
+    
     useEffect(() => {
         if (user?.id) {
             axios.get(`http://localhost:3500/commands?client_id=${user.id}`)
@@ -32,7 +32,7 @@ export default function ClientDachboard() {
     return (
         <div className="container mt-5 dashboard-container">
             
-            {/* --- Header: Welcome & Quick Actions --- */}
+            
             <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
                 <h2 className="fw-bold text-dark">
                     Bienvenue, {user?.name || 'Client'} 👋
@@ -47,7 +47,7 @@ export default function ClientDachboard() {
                 </div>
             </div>
 
-            {/* --- Main Content: Orders Table --- */}
+            
             <div className="card order-card p-3 p-md-4 shadow-sm border-0">
                 <h4 className="mb-4 text-secondary">Mes Commandes (طلباتي)</h4>
 

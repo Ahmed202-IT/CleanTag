@@ -32,14 +32,14 @@ export default function Pricin() {
                         </button>
                     </div>
 
-                    {/* المنطق ديال إظهار الأثمنة والارتيكلات */}
+                    
                     {activeId === obj.id && (
                         <div className="card-footer bg-white border-top-0">
                             <ul className="list-group list-group-flush">
                                 {prix
-                                    .filter(p => p.service_id === obj.id) // كنجبدو غير الأثمنة ديال هاد الخدمة
+                                    .filter(p => p.service_id === obj.id) 
                                     .map((p_item, index) => {
-                                        // هنا كنجبدو السمية ديال الارتيكل باستعمال الـ article_id
+                                        
                              const artObj = article.find(a => a.id === p_item.article_id);
                     return (
                         <li key={index} className="list-group-item d-flex justify-content-between">
@@ -61,4 +61,3 @@ export default function Pricin() {
 
 
 
-// Pricin

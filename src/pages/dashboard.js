@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import axios from 'axios';
-// استيراد الأكشنز اللي قاديتي
+
 import { updatePrix, updateProfile } from '../features/productSlice'; 
 
 export default function Dashboard() {
@@ -16,7 +16,7 @@ export default function Dashboard() {
 
    const fetchAdminData = async () => {
     try {
-        // 1. جلب جميع الجداول في دقة واحدة
+        
         const [resOrders, resUsers, resPrices, resArticles, resServices] = await Promise.all([
             axios.get('http://localhost:3500/commands'),
             axios.get('http://localhost:3500/users'),
@@ -25,7 +25,7 @@ export default function Dashboard() {
             axios.get('http://localhost:3500/services')
         ]);
 
-        // 2. حساب الإحصائيات
+        
         const totalRevenue = resOrders.data.reduce((acc, curr) => acc + (Number(curr.total_prix) || 0), 0);
         setStats({ 
             revenue: totalRevenue, 
@@ -35,8 +35,7 @@ export default function Dashboard() {
 
         setUsers(resUsers.data);
 
-        // 3. الربط السحري (هنا فين كان المشكل):
-        // كنتمشاو على كل سطر في l_prix وكنقلبو على سميتو في الجداول الأخرى
+       
         const detailedPrices = resPrices.data.map(priceItem => {
             const foundArticle = resArticles.data.find(a => a.id.toString() === priceItem.article_id.toString());
             const foundService = resServices.data.find(s => s.id.toString() === priceItem.service_id.toString());
@@ -54,7 +53,7 @@ export default function Dashboard() {
         console.error("Erreur de chargement des données Admin:", err); 
     }
 };
-    // --- دالة تغيير الثمن (UPDATE_PRIX) ---
+
     const handleUpdatePrice = async (priceId) => {
         const newPrice = prompt("Entrez le nouveau prix (DH):");
         if (!newPrice || isNaN(newPrice)) return;
@@ -64,16 +63,16 @@ export default function Dashboard() {
                 prix: Number(newPrice) 
             });
             
-            // تحديث Redux
+            
             dispatch(updatePrix(res.data));
             
-            // تحديث الواجهة المحلية
+            
             setPrices(prices.map(p => p.id === priceId ? { ...p, prix: Number(newPrice) } : p));
             alert("Prix mis à jour ! ✅");
         } catch (err) { alert("Erreur lors de la mise à jour"); }
     };
 
-    // --- دالة تغيير الـ Role (UPDATE_PROFILE) ---
+    
     const handleChangeRole = async (userId, currentRole) => {
         const newRole = currentRole === 'client' ? 'staff' : 'client';
         if (!window.confirm(`Changer le rôle vers ${newRole} ?`)) return;
@@ -83,10 +82,10 @@ export default function Dashboard() {
                 role: newRole 
             });
             
-            // تحديث Redux (إذا كان هذا هو بروفايل الأدمن الحالي مثلاً)
+            
             dispatch(updateProfile(res.data));
             
-            // تحديث قائمة المستخدمين في الواجهة
+           
             setUsers(users.map(u => u.id === userId ? { ...u, role: newRole } : u));
         } catch (err) { alert("Erreur"); }
     };
@@ -95,7 +94,7 @@ export default function Dashboard() {
         <div className="container mt-4">
             <h2 className="fw-bold mb-4">📊 Dashboard Admin</h2>
 
-            {/* الإحصائيات (Stat Cards) */}
+           
             <div className="row g-3 mb-5">
                 <div className="col-md-4">
                     <div className="card shadow-sm border-0 p-3 bg-primary text-white">
@@ -117,7 +116,7 @@ export default function Dashboard() {
                 </div>
             </div>
 
-            {/* جدول الأثمنة */}
+           
             <div className="card shadow-sm mb-5">
                 <div className="card-header bg-dark text-white">💰 Gestion des Tarifs</div>
                 <table className="table table-hover mb-0">
@@ -146,7 +145,7 @@ export default function Dashboard() {
                 </table>
             </div>
 
-            {/* جدول المستخدمين */}
+           
             <div className="card shadow-sm">
                 <div className="card-header bg-secondary text-white">👥 Gestion des Utilisateurs</div>
                 <table className="table table-hover mb-0">
