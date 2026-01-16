@@ -34,24 +34,26 @@ export default function Pricin() {
 
                     
                     {activeId === obj.id && (
-                        <div className="card-footer bg-white border-top-0">
-                            <ul className="list-group list-group-flush">
-                                {prix
-                                    .filter(p => p.service_id === obj.id) 
-                                    .map((p_item, index) => {
-                                        
-                             const artObj = article.find(a => a.id === p_item.article_id);
+    <div className="card-footer bg-white border-top-0">
+        <ul className="list-group list-group-flush">
+            {prix
+                // تحويل لـ String باش يطابق "1" مع 1
+                .filter(p => p.service_id.toString() === obj.id.toString()) 
+                .map((p_item, index) => {
+                    // نفس الشيء هنا فـ البحث عن المقال
+                    const artObj = article.find(a => a.id.toString() === p_item.article_id.toString());
+                    
                     return (
                         <li key={index} className="list-group-item d-flex justify-content-between">
-                         <span>{artObj ? artObj.nom : "Article inconnu"}</span>
-                         <strong className="text-success">{p_item.prix} DH</strong>
+                            <span>{artObj ? artObj.nom : "Article inconnu"}</span>
+                            <strong className="text-success">{p_item.prix} DH</strong>
                         </li>
-                             );
-                                })
-                            }
-                     </ul>
-                </div>
-                    )}
+                    );
+                })
+            }
+        </ul>
+    </div>
+)}
                 </div>
             ))}
         </div>
