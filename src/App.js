@@ -18,6 +18,7 @@ import Footer from "./componentss/Footer"
 import { LOGIN } from "./features/authSlice"
 import { useEffect, useState } from "react"
 import axios from "axios"
+import OrderDetails from "./pages/OrderDetails"
 export default function App(){
     
     
@@ -38,7 +39,8 @@ export default function App(){
         <Route path="/orderDtai"  element={<ProtectedRoute role={"staff"}><OrderDetail/></ProtectedRoute> }/>
          <Route path="/neworder"  element={<ProtectedRoute role={"client"}><NewOrder/></ProtectedRoute> }/>
         <Route path="/profil"  element={<ProtectedRoute role={"client"}><Profil/></ProtectedRoute> }/>
-         <Route path="/clientDachboard"  element={<ProtectedRoute role={"client"}><ClientDachboard/></ProtectedRoute> }/>
+        <Route path="/order-details/:orderId" element={<ProtectedRoute role={"client"}><OrderDetails /></ProtectedRoute>} />
+        <Route path="/clientDachboard"  element={<ProtectedRoute role={"client"}><ClientDachboard/></ProtectedRoute> }/>
 
 
       </Routes>

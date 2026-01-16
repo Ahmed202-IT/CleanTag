@@ -1,0 +1,86 @@
+/* OrderDetails.css */
+
+/* التنسيق العام للكونتينر */
+.container {
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+/* تنسيق كارت الطلب */
+.card.shadow {
+    border-radius: 15px;
+    margin-top: 10px;
+    border: none !important;
+}
+
+/* تنسيق الـ Status Banner باش يجي واضح فالتلفون */
+.status-banner {
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: inline-block;
+}
+
+.status-banner.en_cours {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-banner.pret {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+/* --- التحسينات الخاصة بالموبايل (Media Queries) --- */
+@media (max-width: 576px) {
+    
+    /* رد الهيدر يجي عمودي فالتلفون */
+    .d-flex.justify-content-between.align-items-center {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 15px;
+    }
+
+    h2 {
+        font-size: 1.3rem !important;
+    }
+
+    /* جعل الجدول يقبل السكرول لليمين واليسار فالتلفون */
+    .table-responsive {
+        border: 1px solid #eee;
+        border-radius: 8px;
+        margin-top: 20px;
+    }
+
+    .table {
+        min-width: 500px; /* كيضمن أن الداتا ما تفركعش الجدول */
+        font-size: 0.9rem;
+    }
+
+    /* تكبير زر الرجوع باش يسهل الكلييك بصباع واحد */
+    .btn-outline-secondary {
+        width: 100%;
+        margin-bottom: 20px;
+        padding: 10px;
+    }
+
+    /* تنسيق الخلاصة (Total) */
+    .text-end {
+        text-align: center !important;
+        margin-top: 20px;
+    }
+
+    .text-end h3 {
+        font-size: 1.2rem;
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+    }
+}
+
+/* لمسة جمالية للأسطر */
+.table tbody tr td {
+    vertical-align: middle;
+    padding: 12px 8px;
+}

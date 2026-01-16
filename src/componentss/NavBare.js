@@ -6,7 +6,7 @@ import "../style/NavBare.css";
 
 export default function NavBare() {
     const dispatch = useDispatch();
-    const user = useSelector(state => state.user);
+    const user = useSelector(state => state.userReducer.user);
 
     return (
         <nav className="custom-nav shadow-sm sticky-top">
