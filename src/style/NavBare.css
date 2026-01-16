@@ -45,33 +45,42 @@
 /* --- Responsive للهواتف --- */
 @media (max-width: 767px) {
     .custom-nav {
-        padding: 5px 0;
-        min-height: auto; /* حيدنا الارتفاع الأدنى فالتليفون */
+        /* الترتيب: الفوق (4%) | اليمين (زدناها لـ 10%) | لتحت (4%) | اليسار (5%) */
+        padding: 4% 10% 4% 5%; 
+        
+        min-height: auto;
+        width: 100%;
+        box-sizing: border-box; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 
     .nav-container-flex {
-        flex-direction: row !important; /* العناصر يبقاو فسطر واحد ماشي عمودي */
+        flex-direction: row !important;
         justify-content: space-between;
-        padding: 0 10px;
+        align-items: center;
+        width: 100%;
         gap: 5px;
     }
 
-    /* نجمعو الروابط فسطر واحد صغير */
+    /* دفعة إضافية اختيارية للأزرار باش يبعدو على اليمين */
     .d-flex.align-items-center.gap-4 {
-        gap: 8px !important;
-        flex-wrap: nowrap !important; /* ممنوع يهبطو لتحت */
-    }
-
-    .nav-link-custom {
-        font-size: 0.75rem; /* صغرنا الخط باش يقدنا السطر */
+        margin-right: 5px; 
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
     }
 
     img {
-        width: 100px !important; /* صغرنا اللوغو من 130 لـ 100 */
+        width: 85px !important; /* نقصنا 5px باش نربحو اتساع للأزرار */
+    }
+
+    .nav-link-custom {
+        font-size: 0.7rem;
     }
 
     .btn-signup-style {
-        padding: 4px 10px !important;
-        font-size: 0.75rem !important;
+        padding: 4px 8px !important;
+        font-size: 0.7rem !important;
     }
 }

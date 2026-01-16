@@ -97,7 +97,7 @@
       "id": 101,
       "client_id": 1,
       "date_depot": "2026-01-08",
-      "total_prix": 120,
+      "total_prix": 50,
       "status": "en_cours"
     }
   ],
@@ -109,8 +109,8 @@
       "article_id": 1,
       "service_id": 3,
       "couleur": "Noir",
-      "quantite": 1,
-      "prix_unitaire": 100
+      "quantite": 2,
+      "prix_unitaire": 40
     },
     {
       "id": 2,
@@ -119,7 +119,7 @@
       "service_id": 1,
       "couleur": "Vert",
       "quantite": 1,
-      "prix_unitaire": 20
+      "prix_unitaire": 10
     }
   ]
 }

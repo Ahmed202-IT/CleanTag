@@ -134,22 +134,76 @@
 
 /* --- Responsiveness --- */
 @media (max-width: 768px) {
+    /* تباعد لائق في الجوانب */
     .hero-section {
-        padding: 60px 0 50px;
-        clip-path: none; 
-        text-align: center;
-    }
-    
-    .display-2 {
-        font-size: 2.2rem;
-        line-height: 1.2;
-    }
-    
-    .service-img-wrapper {
-        height: 180px;
+        padding: 50px 20px; /* زدنا padding جانبي باش الكتابة ما تلصقش */
     }
 
+    /* الـ Buttons يشدوا عرض كبر شوية باش يسهل الكليك عليهم */
+    .btn-green {
+        width: 90%; 
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+
+    /* تحسين شكل الـ Stats فاش يهبطو */
     .stat-card {
-        margin-bottom: 15px;
+        border-left: none;
+        border-bottom: 3px solid var(--green); /* نردوها لتحت باش تفرق بين الكارطات */
+        border-radius: 15px;
+        margin-bottom: 20px;
+        text-align: center; /* سنترنا الإحصائيات */
+    }
+
+    /* تحسين الـ Steps */
+    .step-item {
+        flex-direction: column; /* الترتيب يولي عمودي */
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .step-number {
+        margin-bottom: 10px;
+    }
+
+    .service-img-wrapper {
+        /* نقصنا الطول باش ما يبقاوش طوال بزاف (Portrait) */
+        height: 180px !important; 
+        width: 100% !important;
+        /* هادي غتخلي الكارطة تخد العرض ديال الشاشة كامل */
+        margin: 0 auto 15px auto; 
+    }
+
+    .service-img-wrapper img {
+        width: 100% !important;
+        height: 100% !important;
+        /* object-fit: cover غتخليهم ديما عراض وشادين الكادر بلا ما يتجبدو */
+        object-fit: cover; 
+        border-radius: 12px;
+    }
+
+    /* 2. تصحيح تصويرة الـ Hero (اللي كانت صغيرة بزاف) */
+    .hero-img-wrapper {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 30px;
+    }
+
+    .hero-img-wrapper img {
+        /* عطيناها 100% ديال العرض باش تولي كبيرة وواضحة */
+        width: 100% !important; 
+        max-width: 400px; /* باش ما تضخمش بزاف فالتليفونات الكبار */
+        height: auto !important;
+        display: block;
+        /* حيدنا أي تصغير كان من قبل */
+        transform: none !important; 
+    }
+
+    /* 3. تأكد أن الكارطات براسهم شادين العرض */
+    .service-card-home {
+        margin-left: 10px;
+        margin-right: 10px;
     }
 }
