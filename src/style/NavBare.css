@@ -1,20 +1,18 @@
 /* NavBare.css */
 .custom-nav {
     background-color: #ffffff;
-    padding: 10px 0;
+    padding: 5px 0; /* نقصنا الـ padding من 10 لـ 5 */
     border-bottom: 1px solid #eee;
-    min-height: 70px;
+    min-height: 50px; /* نقصنا الارتفاع الأدنى من 70 لـ 50 */
     display: flex;
     align-items: center;
 }
 
-/* الحاوية الأساسية */
 .nav-container-flex {
     display: flex;
     align-items: center;
     width: 100%;
     justify-content: space-between;
-    flex-wrap: wrap; /* باش فاش يضيق الحال يهبطو العناصر لتحت بشكل منظم */
 }
 
 .nav-list {
@@ -28,79 +26,52 @@
 
 .nav-link-custom {
     text-decoration: none;
-    color: #1A1A5E; /* اللون اللي استعملنا في About */
+    color: #1A1A5E;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 0.9rem; /* صغرنا الخط شوية */
     transition: 0.3s;
-    white-space: nowrap; /* كيمنع الكلمة تنقسم على جوج */
+    white-space: nowrap;
 }
 
-.nav-link-custom:hover {
-    color: #4B39EF;
-}
-
-/* تنسيق زر Sign up */
+/* زر Sign up */
 .btn-signup-style {
     background-color: #4B39EF;
     color: white !important;
-    padding: 8px 20px;
-    border-radius: 50px;
-    box-shadow: 0 4px 10px rgba(75, 57, 239, 0.2);
-}
-
-/* تنسيق زر Logout */
-.btn-logout-style {
-    border: 2px solid #ff4d4d;
-    color: #ff4d4d;
-    background: transparent;
-    padding: 6px 18px;
+    padding: 6px 15px !important; /* نقصنا الـ padding */
     border-radius: 50px;
     font-size: 0.85rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
 }
 
-.btn-logout-style:hover {
-    background: #ff4d4d;
-    color: white;
-}
-
-/* --- Responsive Media Queries --- */
-
-/* للهواتف (أقل من 768px) */
+/* --- Responsive للهواتف --- */
 @media (max-width: 767px) {
-    .nav-container-flex {
-        flex-direction: column; /* العناصر كتولي عمودية */
-        gap: 15px;
-        padding: 10px 0;
+    .custom-nav {
+        padding: 5px 0;
+        min-height: auto; /* حيدنا الارتفاع الأدنى فالتليفون */
     }
 
+    .nav-container-flex {
+        flex-direction: row !important; /* العناصر يبقاو فسطر واحد ماشي عمودي */
+        justify-content: space-between;
+        padding: 0 10px;
+        gap: 5px;
+    }
+
+    /* نجمعو الروابط فسطر واحد صغير */
     .d-flex.align-items-center.gap-4 {
-        flex-wrap: wrap; /* الروابط كترتب راسها حسب العرض */
-        justify-content: center;
-        gap: 10px !important;
+        gap: 8px !important;
+        flex-wrap: nowrap !important; /* ممنوع يهبطو لتحت */
     }
 
     .nav-link-custom {
-        font-size: 0.85rem; /* تصغير الخط شوية في التيليفون */
+        font-size: 0.75rem; /* صغرنا الخط باش يقدنا السطر */
     }
 
     img {
-        width: 130px !important; /* تصغير اللوغو في التيليفون */
+        width: 100px !important; /* صغرنا اللوغو من 130 لـ 100 */
     }
 
     .btn-signup-style {
-        padding: 6px 15px;
-    }
-}
-
-/* للأجهزة اللوحية (Tablets) */
-@media (min-width: 768px) and (max-width: 1024px) {
-    .nav-link-custom {
-        font-size: 0.9rem;
-    }
-    .gap-4 {
-        gap: 15px !important;
+        padding: 4px 10px !important;
+        font-size: 0.75rem !important;
     }
 }
