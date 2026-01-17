@@ -77,7 +77,7 @@ export default function ClientDachboard() {
                                 {myOrders.map(order => (
                                     <tr key={order.id}>
                                         <td className="fw-bold text-primary">
-                                            #{order.id.toString().slice(-6)}
+                                            #{order.id.toString()}
                                         </td>
                                         <td>{order.date_depot}</td>
                                         <td>
