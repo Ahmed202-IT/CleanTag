@@ -29,6 +29,13 @@
       "role": "admin"
     },
     {
+      "id": "4",
+      "name": "ahmed",
+      "email": "ahmed@gmail.com",
+      "pw": "12345678",
+      "role": "admin"
+    },
+    {
       "id": "5",
       "name": "soulaymane err",
       "email": "solaymane@gmail.com",
