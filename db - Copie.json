@@ -1,0 +1,279 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "rami",
+      "email": "rami@gmail.com",
+      "pw": "password1",
+      "role": "client"
+    },
+    {
+      "id": "2",
+      "name": "kamali",
+      "email": "kamali@gmail.com",
+      "pw": "password1",
+      "role": "client"
+    },
+    {
+      "id": "3",
+      "name": "fatihi",
+      "email": "fatihi@gmail.com",
+      "pw": "password1",
+      "role": "staff"
+    },
+    {
+      "id": "4",
+      "name": "othmane",
+      "email": "errebiiothmane@gmail.com",
+      "pw": "12345678",
+      "role": "admin"
+    },
+    {
+      "id": "5",
+      "name": "soulaymane err",
+      "email": "solaymane@gmail.com",
+      "pw": "00000000",
+      "role": "client"
+    }
+  ],
+  "types_article": [
+    {
+      "id": "1",
+      "nom": "Chemise"
+    },
+    {
+      "id": "2",
+      "nom": "t-Short"
+    },
+    {
+      "id": "3",
+      "nom": "Pantalon"
+    }
+  ],
+  "articles": [
+    {
+      "id": "1",
+      "nom": "Chemise homme",
+      "type_id": 1
+    },
+    {
+      "id": "2",
+      "nom": "t-Short",
+      "type_id": 2
+    },
+    {
+      "id": "3",
+      "nom": "Pantalon jean",
+      "type_id": 3
+    }
+  ],
+  "services": [
+    {
+      "id": "1",
+      "nom": "Lavage simple",
+      "image": "/image_service/simpl.avif",
+      "description": "Nettoyage professionnel à l'eau pour vos vêtements quotidiens, garantissant une propreté impeccable et une fraîcheur durable."
+    },
+    {
+      "id": "2",
+      "nom": "Repassage",
+      "image": "/image_service/Repassage.avif",
+      "description": "Service de repassage à la vapeur soigné pour éliminer les plis les plus tenaces et redonner de l'allure à vos chemises et pantalons."
+    },
+    {
+      "id": "3",
+      "nom": "Teinture",
+      "image": "/image_service/Teinture.avif",
+      "description": "Redonnez vie à vos vêtements décolorés avec notre service de teinture haute qualité, disponible pour différents types de tissus."
+    },
+    {
+      "id": "4",
+      "nom": "Full Service",
+      "image": "/image_service/Full.jpg",
+      "description": "La solution complète : Lavage, séchage et repassage inclus. On s'occupe de tout pour vous simplifier la vie au quotidien."
+    }
+  ],
+  "l_prix": [
+    {
+      "id": "1",
+      "article_id": 1,
+      "service_id": 1,
+      "prix": 8
+    },
+    {
+      "id": "2",
+      "article_id": 1,
+      "service_id": 3,
+      "prix": 20
+    },
+    {
+      "id": "3",
+      "article_id": 1,
+      "service_id": 4,
+      "prix": 20
+    },
+    {
+      "id": "4",
+      "article_id": 1,
+      "service_id": 2,
+      "prix": 15
+    },
+    {
+      "id": "5",
+      "article_id": 2,
+      "service_id": 1,
+      "prix": 6
+    },
+    {
+      "id": "6",
+      "article_id": 2,
+      "service_id": 3,
+      "prix": 20
+    },
+    {
+      "id": "7",
+      "article_id": 2,
+      "service_id": 2,
+      "prix": 5
+    },
+    {
+      "id": "8",
+      "article_id": 2,
+      "service_id": 4,
+      "prix": 30
+    },
+    {
+      "id": "9",
+      "article_id": 3,
+      "service_id": 1,
+      "prix": 10
+    },
+    {
+      "id": "10",
+      "article_id": 3,
+      "service_id": 3,
+      "prix": 40
+    },
+    {
+      "id": "11",
+      "article_id": 3,
+      "service_id": 2,
+      "prix": 5
+    },
+    {
+      "id": "12",
+      "article_id": 3,
+      "service_id": 4,
+      "prix": 50
+    }
+  ],
+  "commands": [
+    {
+      "id": "101",
+      "client_id": 1,
+      "date_depot": "2026-01-08",
+      "total_prix": 50,
+      "status": "livre"
+    },
+    {
+      "id": "1768577685286",
+      "client_id": 2,
+      "total_prix": 10,
+      "status": "en_cours",
+      "date_depot": "16/01/2026"
+    },
+    {
+      "id": "1768577835805",
+      "client_id": 2,
+      "total_prix": 5,
+      "status": "en_cours",
+      "date_depot": "16/01/2026"
+    },
+    {
+      "id": "1768644328962",
+      "client_id": "1",
+      "total_prix": 90,
+      "status": "en_nettoyage",
+      "date_depot": "17/01/2026"
+    },
+    {
+      "id": "1768647141802",
+      "client_id": "2",
+      "total_prix": 60,
+      "status": "en_cours",
+      "date_depot": "17/01/2026"
+    },
+    {
+      "id": "1768647181593",
+      "client_id": "2",
+      "total_prix": 60,
+      "status": "livre",
+      "date_depot": "17/01/2026"
+    }
+  ],
+  "l_commands": [
+    {
+      "id": "1",
+      "commande_id": 101,
+      "article_id": 1,
+      "service_id": 3,
+      "couleur": "Noir",
+      "quantite": 2,
+      "prix_unitaire": 40
+    },
+    {
+      "id": "2",
+      "commande_id": 1768577685286,
+      "article_id": 3,
+      "service_id": 1,
+      "couleur": "Vert",
+      "quantite": 1,
+      "prix_unitaire": 10
+    },
+    {
+      "id": "013d",
+      "commande_id": 1768577835805,
+      "article_id": 1,
+      "service_id": 1,
+      "couleur": "Noir",
+      "quantite": 1,
+      "prix_unitaire": 5
+    },
+    {
+      "id": "17809",
+      "commande_id": "1768644328962",
+      "article_id": "1",
+      "service_id": "2",
+      "couleur": "Vert",
+      "quantite": 6,
+      "prix_unitaire": 15
+    },
+    {
+      "id": "95590",
+      "commande_id": "1768647141802",
+      "article_id": "3",
+      "service_id": "1",
+      "couleur": "Noir",
+      "quantite": 6,
+      "prix_unitaire": 10
+    },
+    {
+      "id": "88530",
+      "commande_id": "1768647181593",
+      "article_id": "1",
+      "service_id": "1",
+      "couleur": "Noir",
+      "quantite": 6,
+      "prix_unitaire": 5
+    },
+    {
+      "id": "86888",
+      "commande_id": "1768647181593",
+      "article_id": "3",
+      "service_id": "2",
+      "couleur": "Noir",
+      "quantite": 6,
+      "prix_unitaire": 5
+    }
+  ]
+}

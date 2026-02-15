@@ -98,7 +98,7 @@
       "id": "1",
       "article_id": 1,
       "service_id": 1,
-      "prix": 6
+      "prix": 8
     },
     {
       "id": "2",
@@ -188,6 +188,27 @@
       "total_prix": 5,
       "status": "en_cours",
       "date_depot": "16/01/2026"
+    },
+    {
+      "id": "1768644328962",
+      "client_id": "1",
+      "total_prix": 90,
+      "status": "en_nettoyage",
+      "date_depot": "17/01/2026"
+    },
+    {
+      "id": "1768647141802",
+      "client_id": "2",
+      "total_prix": 60,
+      "status": "en_cours",
+      "date_depot": "17/01/2026"
+    },
+    {
+      "id": "1768647181593",
+      "client_id": "2",
+      "total_prix": 60,
+      "status": "livre",
+      "date_depot": "17/01/2026"
     }
   ],
   "l_commands": [
@@ -216,6 +237,42 @@
       "service_id": 1,
       "couleur": "Noir",
       "quantite": 1,
+      "prix_unitaire": 5
+    },
+    {
+      "id": "17809",
+      "commande_id": "1768644328962",
+      "article_id": "1",
+      "service_id": "2",
+      "couleur": "Vert",
+      "quantite": 6,
+      "prix_unitaire": 15
+    },
+    {
+      "id": "95590",
+      "commande_id": "1768647141802",
+      "article_id": "3",
+      "service_id": "1",
+      "couleur": "Noir",
+      "quantite": 6,
+      "prix_unitaire": 10
+    },
+    {
+      "id": "88530",
+      "commande_id": "1768647181593",
+      "article_id": "1",
+      "service_id": "1",
+      "couleur": "Noir",
+      "quantite": 6,
+      "prix_unitaire": 5
+    },
+    {
+      "id": "86888",
+      "commande_id": "1768647181593",
+      "article_id": "3",
+      "service_id": "2",
+      "couleur": "Noir",
+      "quantite": 6,
       "prix_unitaire": 5
     }
   ]
