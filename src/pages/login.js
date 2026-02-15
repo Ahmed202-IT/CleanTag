@@ -64,6 +64,9 @@ export default function Login() {
                             Submit
                         </button>
                         <h6><Link to="/singup">Don’t have an account yet? <b>Sign up</b></Link></h6>
+                            <span className="bg-slate-100 px-2 py-1 rounded">rami@gmail.com/password1</span>
+                             <span className="bg-slate-100 px-2 py-1 rounded">fatihi@gmail.com/password1</span>
+                             <span className="bg-slate-100 px-2 py-1 rounded">ahmed@gmail.com"/12345678</span>
                     </form>
                 </div>
             </div>
